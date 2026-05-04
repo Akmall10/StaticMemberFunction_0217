@@ -14,24 +14,20 @@ public:
     void isiData();
 };
 
-
-
-void angka::cetakData()
-{
-    for (int i = 1; i <= panjang; i++)
-    {
-        cout << i << " = " << arr[i] << endl;
-    }
+angka::angka(int i){ // Constructor
+    panjang = i;
+    arr = new int[i];
+    isiData();
 }
 
-void angka::isiData()
-{
-    for (int i = 1; i <= panjang; i++)
-    {
-        cout << i << " = ";
-        cin >> arr[i];
-    }
+angka::~angka(){ // Destructor
     cout << endl;
+    cetakData();
+    delete[] arr;
+    cout << "Alamat Array Sudah Dilepaskan" << endl;
+}
+
+
 }
 
 int main()
